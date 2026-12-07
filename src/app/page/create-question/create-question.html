@@ -1,0 +1,65 @@
+<p>create-question works!</p>
+<form [formRoot]="formCreateQuestion">
+    <div class="line">
+        <label for="input-stmt">
+            Ennoncé
+        </label>
+        <input id="input-stmt" [formField]="formCreateQuestion.stmt" />
+        @if (formCreateQuestion.stmt().touched() && formCreateQuestion.stmt().invalid()) {
+        @for (error of formCreateQuestion.stmt().errors(); track $index) {
+        <p class="error-msg">{{ error.message }}</p>
+        }
+        }
+    </div>
+    <br />
+    <div class="line">
+        <label for="input-answer">Réponse :</label>
+        <input type="number" id="input-answer" [formField]="formCreateQuestion.answer" />
+        @if(formCreateQuestion.answer().touched() && formCreateQuestion.answer().invalid()){
+        @for(error of formCreateQuestion.answer().errors(); track $index){
+        <p class="error-message">{{ error.message }}</p>
+        }
+        }
+    </div>
+    <br />
+
+    <div class="line">
+        <label for="input-prop1">Proposition 1 :</label>
+        <input id="input-prop1" [formField]="formCreateQuestion.prop1" />
+        @if (formCreateQuestion.prop1().touched() && formCreateQuestion.prop1().invalid()) {
+        @for (error of formCreateQuestion.prop1().errors(); track $index) {
+        <p class="error-msg">{{ error.message }}</p>
+        }
+        }
+    </div>
+    <br />
+    <div class="line">
+        <label for="input-prop2">Proposition 2 :</label>
+        <input id="input-prop2" [formField]="formCreateQuestion.prop2" />
+        @if (formCreateQuestion.prop2().touched() && formCreateQuestion.prop2().invalid()) {
+        @for (error of formCreateQuestion.prop2().errors(); track $index) {
+        <p class="error-msg">{{ error.message }}</p>
+        }
+        }
+    </div>
+    <br />
+    <div class="line">
+        <label for="input-prop3">Proposition 3 :</label>
+        <input id="input-prop3" [formField]="formCreateQuestion.prop3" />
+        @if (formCreateQuestion.prop3().touched() && formCreateQuestion.prop3().invalid()) {
+        @for (error of formCreateQuestion.prop3().errors(); track $index) {
+        <p class="error-msg">{{ error.message }}</p>
+        }
+        }
+    </div>
+    <br />
+    <div class="line">
+        <label for="input-prop4">Proposition 4 :</label>
+        <input id="input-prop4" [formField]="formCreateQuestion.prop4" />
+        @if (formCreateQuestion.prop4().touched() && formCreateQuestion.prop4().invalid()) {
+        @for (error of formCreateQuestion.prop4().errors(); track $index) {
+        <p class="error-msg">{{ error.message }}</p>
+        }
+        }
+    </div>
+</form>

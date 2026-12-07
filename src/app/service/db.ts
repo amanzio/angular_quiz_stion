@@ -1,6 +1,6 @@
 import { HttpClient, httpResource, HttpResourceRef } from '@angular/common/http';
 import { inject, Service, Signal } from '@angular/core';
-import { QuestionCreateDto, QuestionDto } from '../dto/question.dto';
+import { QuestionCreateDtoRelaxed, QuestionDtoRelaxed } from '../dto/question.dto';
 import { Observable } from 'rxjs';
 
 @Service()
@@ -9,20 +9,20 @@ export class Db {
   private readonly _http = inject(HttpClient)
 
   
-  findAll(): HttpResourceRef<QuestionDto[]> {
-    return httpResource<QuestionDto[]>(() => this._url, { defaultValue: [] })
+  findAll(): HttpResourceRef<QuestionDtoRelaxed[]> {
+    return httpResource<QuestionDtoRelaxed[]>(() => this._url, { defaultValue: [] })
   }
 
   findById(id: Signal<number>) {
-    return httpResource<QuestionDto>(() => `${this._url}/${id()}`);
+    return httpResource<QuestionDtoRelaxed>(() => `${this._url}/${id()}`);
   }
 
   delete(id: string): Observable<void> {
     return this._http.delete<void>(`${this._url}/${id}`);
   }
 
-  add(newQuestion: QuestionCreateDto): Observable<QuestionDto> {
-    return this._http.post<QuestionDto>(this._url, newQuestion);
+  add(newQuestion: QuestionCreateDtoRelaxed): Observable<QuestionDtoRelaxed> {
+    return this._http.post<QuestionDtoRelaxed>(this._url, newQuestion);
   }
 
 }
