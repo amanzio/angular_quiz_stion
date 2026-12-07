@@ -29,8 +29,8 @@ export class CreateQuestion {
 
       required(model.answer, { message: 'Réponse à la question manquante!' });
       
-      min(model.answer, 1)
-      max(model.answer, 4)
+      min(model.answer, 1, {message: 'Donner une réponse entre 1,2,3 ou 4, pas en dessous!'})
+      max(model.answer, 4, {message: 'Donner une réponse entre 1,2,3 ou 4, pas au dessus!'})
 
       required(model.prop1, { message: 'Donner une proposition 1!' });
       required(model.prop2, { message: 'Donner une proposition 2!' });

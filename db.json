@@ -1,3 +1,32 @@
 {
-    "questions":[]
+  "questions": [
+    {
+      "stmt": "Qui a volé l'orange ?",
+      "answer": 2,
+      "prop1": "Guillaume",
+      "prop2": "Michel",
+      "prop3": "Pascal",
+      "prop4": "Ludovic",
+      "id": "J3O97GF5Wlo"
+    },
+    {
+      "stmt": "Quel est le nom de famille de l'inventeur de la poubelle ?",
+      "answer": 4,
+      "prop1": "Einstein",
+      "prop2": "Cesar",
+      "prop3": "Archibald",
+      "prop4": "Poubelle",
+      "id": "p-JsQg-crbQ"
+    },
+    {
+      "stmt": "Quelle est la première voiture à avoir passé le cap des 100 km/h ?",
+      "answer": 2,
+      "prop1": "Bugatti chiron",
+      "prop2": "Jamais contente",
+      "prop3": "Renault Clio",
+      "prop4": "Vega missile",
+      "id": "6XzSeH6M7Wc"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
