@@ -8,5 +8,8 @@
   <a class="navigation" routerLink="/leaderboard">Leaderboard</a>
   <a class="navigation" routerLink="/add">Add question</a>
   <button class="navigation" (click)="goToRandomQuestion()">Get Random Question</button>
+  @if (loading()) {
+    <div class="loading">Loading...</div>
+  }
 </header>
 <router-outlet style="min-height: calc(100vh - 60px);"/>
