@@ -13,7 +13,7 @@ export class Db {
     return httpResource<QuestionDtoRelaxed[]>(() => this._url, { defaultValue: [] })
   }
 
-  findById(id: Signal<number>) {
+  findById(id: Signal<string>) {
     return httpResource<QuestionDtoRelaxed>(() => `${this._url}/${id()}`);
   }
 
@@ -24,5 +24,4 @@ export class Db {
   add(newQuestion: QuestionCreateDtoRelaxed): Observable<QuestionDtoRelaxed> {
     return this._http.post<QuestionDtoRelaxed>(this._url, newQuestion);
   }
-
 }
