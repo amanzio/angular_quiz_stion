@@ -1,9 +1,11 @@
-<header>
+<header class="header-container">
   <h1 class="game_title">
     Quiz_stion
   </h1>
   <h6>
     The station of questions!
   </h6>
+  <a class="navigation" routerLink="/leaderboard">Leaderboard</a>
+  <a class="navigation" routerLink="/question">Random question</a>
 </header>
-<router-outlet />
+<router-outlet style="min-height: calc(100vh - 60px);"/>
