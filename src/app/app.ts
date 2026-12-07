@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { RouterOutlet, RouterLinkWithHref, Router } from '@angular/router';
+import { Db as DbService } from './service/db';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [RouterOutlet, RouterLinkWithHref],
@@ -9,4 +11,11 @@ import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('quiz_stion');
+  protected readonly _router = inject(Router);
+  protected readonly _dbService = inject(DbService)
+
+  async goToRandomQuestion(): Promise<void> {
+    const question = await firstValueFrom(this._dbService.getRandomQuestion());
+    this._router.navigate(['/question', question.id]);
+  }
 }
