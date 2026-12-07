@@ -1,4 +1,9 @@
-@if (questionDisplayed.hasValue()) {
+@if (questionDisplayed.isLoading()) {
+    <div class="loading-screen">
+        <p>Loading...</p>
+    </div>
+}
+@else if (questionDisplayed.hasValue()) {
 <div class="question-container">
     <div class="question-stmt">{{ questionDisplayed.value().stmt }}</div>
     <div class="question-answer">Answer: {{ questionDisplayed.value().answer }}</div>
@@ -9,8 +14,10 @@
         <div>Prop 4: {{ questionDisplayed.value().prop4 }}</div>
     </div>
 </div>
-} @else {
+} @else if (questionDisplayed.error()) {
 <div class="question-not-found">
     <p>Question Not Found</p>
 </div>
+} @else {
+    <p>Invalid question id</p>
 }
