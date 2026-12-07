@@ -19,10 +19,10 @@ export const routes: Routes = [
         path:'add',
         loadComponent: () => import('./page/create-question/create-question').then(m=>m.CreateQuestion)
     },
-    {
-        path: 'leaderboard',
-        loadComponent: ()=>import('./page/leaderboard/leaderboard').then(m=>m.Leaderboard)
-    },
+    // {
+    //     path: 'leaderboard',
+    //     loadComponent: ()=>import('./page/leaderboard/leaderboard').then(m=>m.Leaderboard)
+    // },
     {
         path: '**',
         redirectTo: 'leaderboard',
