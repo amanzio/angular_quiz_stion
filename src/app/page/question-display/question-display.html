@@ -1,23 +1,41 @@
 @if (questionDisplayed.isLoading()) {
-    <div class="loading-screen">
-        <p>Loading...</p>
-    </div>
-}
-@else if (questionDisplayed.hasValue()) {
+<div class="loading-screen">
+    <p>Loading...</p>
+</div>
+} @else if (questionDisplayed.hasValue()) {
 <div class="question-container">
     <div class="question-stmt">{{ questionDisplayed.value().stmt }}</div>
     <div class="question-answer">Answer: {{ questionDisplayed.value().answer }}</div>
     <div class="question-props">
-        <div>Prop 1: {{ questionDisplayed.value().prop1 }}</div>
-        <div>Prop 2: {{ questionDisplayed.value().prop2 }}</div>
-        <div>Prop 3: {{ questionDisplayed.value().prop3 }}</div>
-        <div>Prop 4: {{ questionDisplayed.value().prop4 }}</div>
+        <div>
+            {{ 1 }}: <button (click)="selectProposition(1)">{{ questionDisplayed.value().prop1}}</button>
+        </div>
+        <div>
+            {{ 2 }}: <button (click)="selectProposition(2)">{{ questionDisplayed.value().prop2}}</button>
+        </div>
+        <div>
+            {{ 3 }}: <button (click)="selectProposition(3)">{{ questionDisplayed.value().prop3}}</button>
+        </div>
+        <div>
+            {{ 4 }}: <button (click)="selectProposition(4)">{{ questionDisplayed.value().prop4}}</button>
+        </div>
     </div>
+
+    @if (isCorrect !== null) {
+    <div class="answer-check">
+        @if (isCorrect()) {
+        <p class="correct">Correct!</p>
+        } @else {
+          <p class="incorrect">Incorrect! The correct answer is:</p>
+          <p class="hidden question-answer">{{ questionDisplayed.value().answer }} : {{ getProp(questionDisplayed.value().answer)}}</p>
+        }
+    </div>
+    }
 </div>
 } @else if (questionDisplayed.error()) {
 <div class="question-not-found">
     <p>Question Not Found</p>
 </div>
 } @else {
-    <p>Invalid question id</p>
+<p>Invalid question id</p>
 }
