@@ -2,7 +2,7 @@
   "questions": [
     {
       "stmt": "Qui a volé l'orange ?",
-      "answer": 2,
+      "answer": 1,
       "prop1": "Guillaume",
       "prop2": "Michel",
       "prop3": "Pascal",
