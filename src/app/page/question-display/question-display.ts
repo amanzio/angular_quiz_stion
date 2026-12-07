@@ -1,4 +1,4 @@
-import { Component, inject, input, signal, WritableSignal } from '@angular/core';
+import { Component, inject, input, OnChanges, signal, SimpleChanges, WritableSignal } from '@angular/core';
 import { Db as DbService } from '../../service/db';
 
 @Component({
@@ -7,7 +7,7 @@ import { Db as DbService } from '../../service/db';
   styleUrl: './question-display.css',
   templateUrl: './question-display.html',
 })
-export class QuestionDisplay {
+export class QuestionDisplay implements OnChanges{
   private readonly _dbService = inject(DbService);
   id = input.required<string>();
   questionDisplayed = this._dbService.findById(this.id);
@@ -40,4 +40,8 @@ export class QuestionDisplay {
       return undefined;
     }
   };
+
+  ngOnChanges(changes: SimpleChanges): void {
+    this.isCorrect.set(null);
+  }
 }
