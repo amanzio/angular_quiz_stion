@@ -1,0 +1,11 @@
+export interface QuestionDto {
+    stmt: string;
+    answer: number[];
+    propositions: PropositionDto[];
+    difficulty?:number; // Optionnaly include gradient of scores.
+}
+
+export interface PropositionDto {
+    text: string;
+    image?: string; // Optionally includes an image URL.
+}
