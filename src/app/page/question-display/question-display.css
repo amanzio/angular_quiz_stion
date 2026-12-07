@@ -1,0 +1,38 @@
+.question-container {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 4px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.question-stmt {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.question-answer {
+  font-size: 1.1em;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.question-props {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.question-props div {
+  margin-bottom: 5px;
+}
+
+.question-not-found {
+    text-align: center;
+    color: #888;
+    margin-top: 20px;
+}

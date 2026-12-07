@@ -1,0 +1,16 @@
+@if (questionDisplayed.hasValue()) {
+<div class="question-container">
+    <div class="question-stmt">{{ questionDisplayed.value().stmt }}</div>
+    <div class="question-answer">Answer: {{ questionDisplayed.value().answer }}</div>
+    <div class="question-props">
+        <div>Prop 1: {{ questionDisplayed.value().prop1 }}</div>
+        <div>Prop 2: {{ questionDisplayed.value().prop2 }}</div>
+        <div>Prop 3: {{ questionDisplayed.value().prop3 }}</div>
+        <div>Prop 4: {{ questionDisplayed.value().prop4 }}</div>
+    </div>
+</div>
+} @else {
+<div class="question-not-found">
+    <p>Question Not Found</p>
+</div>
+}

@@ -15,7 +15,7 @@ export interface PropositionDto {
 
 // relaxed question formatto devlop faster.
 export interface QuestionDtoRelaxed {
-    id:number;
+    id:string;
     stmt: string;
     answer: number;
     prop1: string;
