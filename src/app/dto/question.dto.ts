@@ -1,4 +1,5 @@
 export interface QuestionDto {
+    id:number;
     stmt: string;
     answer: number[];
     propositions: PropositionDto[];
