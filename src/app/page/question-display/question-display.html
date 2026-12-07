@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    @if (isCorrect !== null) {
+    @if (isCorrect() !== null) {
     <div class="answer-check">
         @if (isCorrect()) {
         <p class="correct">Correct!</p>
